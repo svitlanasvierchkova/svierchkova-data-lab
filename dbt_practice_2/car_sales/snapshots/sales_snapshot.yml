@@ -1,0 +1,8 @@
+snapshots:
+  - name: sales_snapshot
+    relation: source('raw', 'sales')
+    config:
+      schema: snapshots
+      unique_key: sale_id
+      strategy: check
+      check_cols: [delivery_date]

@@ -1,0 +1,49 @@
+version: 2
+models:
+  - name: dim_car
+    description: Один рядок відповідає унікальній парі марки й моделі авто з продажів або платежів.
+    columns:
+      - name: car_key
+  - name: dim_showroom
+    description: Один рядок відповідає салону з продажів або платежів. Регіон узято з довідника showrooms.
+    columns:
+      - name: showroom_key
+      - name: region
+  - name: fct_sales
+    description: Один рядок відповідає одному договору продажу авто незалежно від кількості платежів.
+    columns:
+      - name: sale_id
+        description: Ідентифікатор договору продажу.
+      - name: sale_date
+        description: Дата укладення договору.
+      - name: delivery_date
+        description: Дата видачі автомобіля покупцеві. До видачі значення відсутнє.
+      - name: days_to_delivery
+        description: Кількість днів від договору до видачі авто. До видачі значення відсутнє.
+      - name: car_key
+        description: Ключ марки й моделі в dim_car.
+      - name: showroom_key
+        description: Ключ салону продажу в dim_showroom.
+      - name: customer_id
+        description: Ідентифікатор покупця.
+      - name: payment_type
+        description: Спосіб оплати за договором.
+      - name: sale_price
+        description: Остаточна ціна авто після знижки, грн.
+      - name: discount
+        description: Надана знижка, грн.
+  - name: brand_monthly_revenue
+    description: Один рядок містить підсумки продажів однієї марки за календарний місяць укладення договорів.
+    columns:
+      - name: brand
+        description: Марка проданих автомобілів.
+      - name: sales_month
+        description: Перший день місяця продажу.
+      - name: cars_sold
+        description: Кількість договорів продажу цієї марки за місяць.
+      - name: revenue
+        description: Сума остаточних цін продажу за місяць, грн.
+  - name: dim_date
+    description: Один рядок на кожен день 2026 року з номером дня тижня та ознакою вихідного.
+  - name: fct_payments
+    description: Один рядок на платіж із ключами автомобіля й салону та часом завантаження.
