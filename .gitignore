@@ -1,3 +1,23 @@
 
 .DS_Store
 .user.yml
+
+# macOS
+.DS_Store
+
+# VS Code
+.vscode/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# dbt
+target/
+logs/
+dbt_packages/
+.user.yml
+
+# Environment variables
+.env
